@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <title>Progressões harmônicas</title>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Progressões Harmônicas</h1>
+
+  <label for="progressao">Escolha uma progressão harmônica:</label>
+  <select id="progressao" name="progressao">
+    <option value="1 5 6 4">I V vi IV</option>
+    <option value="6 4 1 5">vi IV I V</option>
+    <option value="1 4 5 1">I IV V I</option>
+    <option value="1 6 4 5">I vi IV V</option>
+    <option value="1 5 2 4">I V ii IV</option>
+    <option value="4 1 5 6">IV I V vi</option>
+    <option value="1 4 6 4">I IV vi IV</option>
+    <option value="4 5 1 6">IV V I vi</option>
+    <option value="2 5 1">ii V I</option>
+    <option value="1 5 4">I V IV</option>
+    <option value="1 4 5">I IV V</option>
+    <option value="1 4">I IV</option>
+  </select>
+
+  <p></p>
+
+  <label for="tonalidade">Escolha uma tonalidade:</label>
+  <select id="tonalidade" name="tonalidade">
+    <option value="C">C</option>
+    <option value="C#">C#</option>
+    <option value="D">D</option>
+    <option value="D#">D#</option>
+    <option value="E">E</option>
+    <option value="F">F</option>
+    <option value="F#">F#</option>
+    <option value="G">G</option>
+    <option value="G#">G#</option>
+    <option value="A">A</option>
+    <option value="A#">A#</option>
+    <option value="B">B</option>
+  </select>
+
+  <p id="cifrasT" aria-live="polite"></p>
+  <p id="cifras" aria-live="polite"></p>
+
+  <script>
+    const notas = ["C", "C#", "D", "D#", "E", "F",
+      "F#", "G", "G#", "A", "A#", "B"];
+
+    // Intervalos da escala maior, em semitons.
+    const intervalos = [0, 2, 4, 5, 7, 9, 11];
+
+    // Qualidade dos acordes diatônicos: maior, menor ou diminuto.
+    const qualidades = ["", "m", "m", "", "", "m", "dim"];
+
+    function calcularCifras() {
+      const tonalidade = document.getElementById("tonalidade").value;
+      const progressao = document.getElementById("progressao").value;
+
+      const notaInicial = notas.indexOf(tonalidade);
+
+      const cifras = progressao.split(" ").map(grau => {
+        const correspondencia = grau.match(/^([1-7])([m°]?)$/);
+
+        if (!correspondencia) return "?";
+
+        const numeroGrau = Number(correspondencia[1]) - 1;
+        const notaIndex = (notaInicial + intervalos[numeroGrau]) % 12;
+
+        // Usa a qualidade definida pelo grau da escala.
+        const qualidade = qualidades[numeroGrau];
+
+        return notas[notaIndex] + qualidade;
+      });
+
+      document.getElementById("cifrasT").textContent = "CIFRAS"
+      document.getElementById("cifras").textContent = cifras.join(" ");
+    }
+
+    document.getElementById("progressao").addEventListener("change", calcularCifras);
+    document.getElementById("tonalidade").addEventListener("change", calcularCifras);
+
+    calcularCifras();
+  </script>
+  </div>
+</body>
+
+</html>

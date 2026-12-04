@@ -1,0 +1,110 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: #fff;
+    padding: 20px;
+}
+
+/* Painel principal */
+.container {
+    width: 100%;
+    max-width: 650px;
+    padding: 45px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 22px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(12px);
+    margin-top: -330px;
+}
+
+/* Título */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin: 0 0 35px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin: 22px 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+/* Selects */
+select {
+    display: block;
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 17px;
+    color: #fff;
+    background: #263b52;
+    border: 1px solid #52677e;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+select:hover {
+    border-color: #38bdf8;
+}
+
+select:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+select option {
+    background: #263b52;
+    color: white;
+}
+
+/* Título das cifras */
+#cifrasT {
+    margin-top: 40px;
+    margin-bottom: 12px;
+    font-size: 28px;
+    font-weight: 600;
+    color: #94a3b8;
+    text-align: center;
+}
+
+/* Cifras */
+#cifras {
+    margin: 0;
+    padding: 20px 10px;
+    text-align: center;
+    font-size: clamp(42px, 10vw, 120px);
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #38bdf8;
+    text-shadow: 0 4px 20px rgba(56, 189, 248, 0.25);
+    min-height: 125px;
+    margin-top: -40px;
+}
+
+/* Responsividade */
+@media (max-width: 500px) {
+    .container {
+        padding: 28px 22px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+}
